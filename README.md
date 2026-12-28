@@ -1,6 +1,6 @@
 # Instrucciones
 
-1. Tener lista una base de datos Postgres, denominada `qfcloudb`, propiedad de `qfcloudb_owner`
+1. Tener lista una base de datos Postgres, denominada `neondb`, propiedad de `neondb_owner`
 
 2. Clonar el repositorio incluyendo el submódulo
 
@@ -13,8 +13,8 @@ git clone --recurse-submodules https://github.com/darf-manta/qfcloud-manta
 ```
 cd qfcloud-manta
 cp my.env QFieldCloud/.env
-cp my-docker-compose.yml QFieldCloud/
-cp my-docker-compose.override.standalone.yml QFieldCloud/
+cp docker-compose.yml QFieldCloud/
+cp docker-compose.override.standalone.yml QFieldCloud/
 ```
 
 4. Añadir `server blocks` extra a la configuración de `nginx`
@@ -24,6 +24,11 @@ cat extra.conf.template >> QFieldCloud/docker-nginx/templates/default.conf.templ
 ```
 
 5. Colocar certificados TLS válidos en `QFieldcloud/conf/nginx/certs/`
+
+```
+cp /path/to/fullchain.cer QFieldcloud/conf/nginx/certs/
+cp /path/to/private.key QFieldcloud/conf/nginx/certs/
+```
 
 6. Editar las variables con `"change_me"` en el environment
 
@@ -47,19 +52,18 @@ docker compose exec app python manage.py migrate
 docker compose exec app python manage.py collectstatic
 ```
 
-9. Instalar el cliente de MinIO `mc` en otro servidor para respaldos, véase
-https://www.min.io/download/aistor-client
+9. Instalar `rclone` en otro servidor para respaldos
 
-10. Añadir el siguiente bloque a `~/.mc/config.json`
+10. Editar los `"change_me"` en el siguiente bloque y añadirlo a `~/.config/rclone/rclone.conf`
 
 ```
-"minio": {
-	"url": "change_me",
-	"accessKey": "dev",
-	"secretKey": "change_me",
-	"api": "s3v4",
-	"path": "auto"
-},
+[neon]
+type = s3
+provider = Neon
+access_key_id = change_me
+secret_access_key = change_me
+region = us-east-1
+endpoint = change_me
 ```
 
 11. Editar los `"change_me"` en `backup.sh` y ejecutarlo para realizar respaldos
