@@ -56,13 +56,13 @@ services:
       QFIELDCLOUD_PASSWORD_LOGIN_IS_ENABLED: ${QFIELDCLOUD_PASSWORD_LOGIN_IS_ENABLED}
       ACCOUNT_EMAIL_VERIFICATION: ${ACCOUNT_EMAIL_VERIFICATION}
       SOCIALACCOUNT_PROVIDERS: ${SOCIALACCOUNT_PROVIDERS}
-#      EMAIL_HOST: ${EMAIL_HOST}
-#      EMAIL_USE_TLS: ${EMAIL_USE_TLS}
-#      EMAIL_USE_SSL: ${EMAIL_USE_SSL}
-#      EMAIL_PORT: ${EMAIL_PORT}
-#      EMAIL_HOST_USER: ${EMAIL_HOST_USER}
-#      EMAIL_HOST_PASSWORD: ${EMAIL_HOST_PASSWORD}
-#      DEFAULT_FROM_EMAIL: ${DEFAULT_FROM_EMAIL}
+      EMAIL_HOST: ${EMAIL_HOST}
+      EMAIL_USE_TLS: ${EMAIL_USE_TLS}
+      EMAIL_USE_SSL: ${EMAIL_USE_SSL}
+      EMAIL_PORT: ${EMAIL_PORT}
+      EMAIL_HOST_USER: ${EMAIL_HOST_USER}
+      EMAIL_HOST_PASSWORD: ${EMAIL_HOST_PASSWORD}
+      DEFAULT_FROM_EMAIL: ${DEFAULT_FROM_EMAIL}
       CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS}
       CORS_ALLOW_CREDENTIALS: ${CORS_ALLOW_CREDENTIALS}
       # Settings below are specific to worker_wrapper
@@ -101,6 +101,7 @@ services:
       - ./conf/nginx/config.d:/etc/nginx/config.d/:ro
       - ./conf/nginx/dhparams:/etc/nginx/dhparams/:ro
 #      - certbot_www:/var/www/certbot
+      - static_volume:/var/www/html/staticfiles
     ports:
       - ${WEB_HTTP_PORT}:80
       - ${WEB_HTTPS_PORT}:443
