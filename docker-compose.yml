@@ -23,7 +23,7 @@ services:
     volumes:
       - static_volume:/usr/src/app/staticfiles
 #      - media_volume:/usr/src/app/mediafiles/
-      - custom_ca_certificates:/etc/ssl/custom_certs/:ro
+#      - custom_ca_certificates:/etc/ssl/custom_certs/:ro
     environment: &django-env
       DJANGO_ALLOWED_HOSTS: ${DJANGO_ALLOWED_HOSTS}
       DJANGO_USE_X_FORWARDED_HOST: ${DJANGO_USE_X_FORWARDED_HOST}
@@ -195,7 +195,7 @@ services:
 #      - media_volume:/usr/src/app/mediafiles/
       - transformation_grids:/transformation_grids
       - /var/run/docker.sock:/var/run/docker.sock
-      - custom_ca_certificates:/etc/ssl/custom_certs/:ro
+#      - custom_ca_certificates:/etc/ssl/custom_certs/:ro
       - ${TMP_DIRECTORY}:/tmp
     environment:
       <<: *django-env
@@ -234,13 +234,13 @@ volumes:
 #  media_volume:
   transformation_grids:
 #  certbot_www:
-  custom_ca_certificates:
-    # We use a bind mount to mount the custom CA bundle from the host machine into the Docker volume,
-    # this way we can easily manage the CA bundle on the host and have them available in the containers.
-    # The docker in docker setup of the workers spawned by the wrapper requires the CA bundle to be available as a volume,
-    # either with absolute host path, either a named one which we prefer here to share it across services.
-    driver: local
-    driver_opts:
-      type: none
-      device: ${PWD:-.}/conf/ca
-      o: bind, ro
+#  custom_ca_certificates:
+#    # We use a bind mount to mount the custom CA bundle from the host machine into the Docker volume,
+#    # this way we can easily manage the CA bundle on the host and have them available in the containers.
+#    # The docker in docker setup of the workers spawned by the wrapper requires the CA bundle to be available as a volume,
+#    # either with absolute host path, either a named one which we prefer here to share it across services.
+#    driver: local
+#    driver_opts:
+#      type: none
+#      device: ${PWD:-.}/conf/ca
+#      o: bind, ro
